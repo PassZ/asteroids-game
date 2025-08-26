@@ -52,6 +52,13 @@ def main():
                 pygame.quit()
                 quit()
 
+        for bullet in shots:
+            for asteroid in asteroids:
+                if bullet.check_collision(asteroid):
+                    bullet.kill()
+                    asteroid.split()
+                    break
+
         screen.fill("black")
         # Draw all objects in the drawable group
         for obj in drawable:
