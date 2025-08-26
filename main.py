@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
+from shoot import Shot
 
 
 def main():
@@ -23,12 +24,14 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     # Set both groups as containers for the player
     updatable.add(player)
     drawable.add(player)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable,)
+    Shot.containers = (shots, updatable, drawable)
 
     field = AsteroidField()
 
@@ -42,6 +45,12 @@ def main():
         # Update all objects in the updatable group
         for obj in updatable:
             obj.update(dt)
+
+        for obj in asteroids:
+            if obj.check_collision(player):
+                print("Game over!")
+                pygame.quit()
+                quit()
 
         screen.fill("black")
         # Draw all objects in the drawable group
